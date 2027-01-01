@@ -1,0 +1,13 @@
+{
+  "ID": "0308FD86DE0A4DEE8D62B9B535370992",
+  "ActionKeyword": "*",
+  "HomeDisabled": true,
+  "Name": "URL",
+  "Description": "Open the typed URL from TrapShack Shell",
+  "Author": "qianlifeng",
+  "Version": "1.0.0",
+  "Language": "csharp",
+  "Website": "",
+  "ExecuteFileName": "TrapShack.Shell.Plugin.Url.dll",
+  "IcoPath": "Images\\url.png"
+}

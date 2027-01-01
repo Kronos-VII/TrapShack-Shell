@@ -1,0 +1,13 @@
+{
+  "ID": "0ECADE17459B49F587BF81DC3A125110",
+  "ActionKeyword": "b",
+  "HomeDisabled": true,
+  "Name": "Browser Bookmarks",
+  "Description": "Search your browser bookmarks",
+  "Author": "qianlifeng, Ioannis G.",
+  "Version": "1.0.0",
+  "Language": "csharp",
+  "Website": "",
+  "ExecuteFileName": "TrapShack.Shell.Plugin.BrowserBookmark.dll",
+  "IcoPath": "Images\\bookmark.png"
+}

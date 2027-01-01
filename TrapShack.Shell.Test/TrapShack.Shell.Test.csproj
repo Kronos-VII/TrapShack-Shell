@@ -1,0 +1,71 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <ProjectGuid>{FF742965-9A80-41A5-B042-D6C7D3A21708}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <UseWindowsForms>true</UseWindowsForms>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>TrapShack.Shell.Test</RootNamespace>
+    <AssemblyName>TrapShack.Shell.Test</AssemblyName>
+    <ApplicationIcon />
+    <StartupObject />
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+  </PropertyGroup>
+  
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>portable</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  
+  <ItemGroup>
+    <Compile Include="..\SolutionAssemblyInfo.cs" Link="Properties\SolutionAssemblyInfo.cs" />
+  </ItemGroup>
+  
+  <ItemGroup>
+    <ProjectReference Include="..\TrapShack.Shell\TrapShack.Shell.csproj" />
+    <ProjectReference Include="..\Plugins\TrapShack.Shell.Plugin.Calculator\TrapShack.Shell.Plugin.Calculator.csproj" />
+    <ProjectReference Include="..\Plugins\TrapShack.Shell.Plugin.Explorer\TrapShack.Shell.Plugin.Explorer.csproj" />
+    <ProjectReference Include="..\Plugins\TrapShack.Shell.Plugin.PluginsManager\TrapShack.Shell.Plugin.PluginsManager.csproj" />
+    <ProjectReference Include="..\Plugins\TrapShack.Shell.Plugin.Program\TrapShack.Shell.Plugin.Program.csproj" />
+    <ProjectReference Include="..\Plugins\TrapShack.Shell.Plugin.Shell\TrapShack.Shell.Plugin.Shell.csproj" />
+    <ProjectReference Include="..\Plugins\TrapShack.Shell.Plugin.Url\TrapShack.Shell.Plugin.Url.csproj" />
+    <ProjectReference Include="..\Plugins\TrapShack.Shell.Plugin.WebSearch\TrapShack.Shell.Plugin.WebSearch.csproj" />
+    <ProjectReference Include="..\TrapShack.Shell.Core\TrapShack.Shell.Core.csproj" />
+    <ProjectReference Include="..\TrapShack.Shell.Infrastructure\TrapShack.Shell.Infrastructure.csproj" Aliases="global,Infrastructure" />
+    <ProjectReference Include="..\TrapShack.Shell.Plugin\TrapShack.Shell.Plugin.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Moq" Version="4.20.72" />
+    <PackageReference Include="nunit" Version="4.4.0" />
+    <PackageReference Include="NUnit3TestAdapter" Version="5.1.0">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="..\TrapShack.Shell\Images\*.*" Link="Images\%(Filename)%(Extension)">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+</Project>

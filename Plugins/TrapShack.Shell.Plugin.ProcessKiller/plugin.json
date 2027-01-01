@@ -1,0 +1,13 @@
+{
+    "ID":"b64d0a79-329a-48b0-b53f-d658318a1bf6",
+    "ActionKeyword":"kill",
+    "HomeDisabled": true,
+  "Name":"Process Killer",
+    "Description":"Kill running processes from TrapShack Shell",
+    "Author":"TrapShack",
+    "Version": "1.0.0",
+    "Language":"csharp",
+    "Website":"",
+    "IcoPath":"Images\\app.png",
+    "ExecuteFileName":"TrapShack.Shell.Plugin.ProcessKiller.dll"
+}

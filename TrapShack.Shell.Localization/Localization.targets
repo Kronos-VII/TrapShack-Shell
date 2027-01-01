@@ -1,0 +1,10 @@
+<Project>
+  <!-- Import this from any project that owns a Languages\en.xaml file to get the generated Localize class. -->
+  <ItemGroup>
+    <ProjectReference Include="$(MSBuildThisFileDirectory)TrapShack.Shell.Localization.csproj"
+                      OutputItemType="Analyzer"
+                      ReferenceOutputAssembly="false" />
+    <CompilerVisibleProperty Include="LocalizeWithDependencyInjection" />
+    <AdditionalFiles Include="Languages\en.xaml" Condition="Exists('$(MSBuildProjectDirectory)\Languages\en.xaml')" />
+  </ItemGroup>
+</Project>

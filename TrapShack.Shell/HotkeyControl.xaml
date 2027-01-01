@@ -1,0 +1,146 @@
+﻿<UserControl
+    x:Class="TrapShack.Shell.HotkeyControl"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:ui="http://schemas.inkore.net/lib/ui/wpf/modern">
+    <UserControl.Resources>
+        <Style x:Key="IconButtonStyle" TargetType="Button">
+            <Setter Property="Width" Value="30" />
+            <Setter Property="Height" Value="30" />
+            <Setter Property="Margin" Value="4 0 0 0" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Foreground" Value="{DynamicResource Color04B}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border
+                            x:Name="Background"
+                            Background="Transparent"
+                            CornerRadius="5">
+                            <ui:FontIcon
+                                FontSize="13"
+                                Foreground="{TemplateBinding Foreground}"
+                                Glyph="{TemplateBinding Tag}" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Background" Property="Background" Value="{DynamicResource ButtonMouseOver}" />
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="Background" Property="Background" Value="{DynamicResource ButtonMouseOver}" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
+    <StackPanel>
+        <StackPanel HorizontalAlignment="{Binding HorizontalContentAlignment, RelativeSource={RelativeSource AncestorType=UserControl}}" Orientation="Horizontal">
+            <Button
+                x:Name="ResetButton"
+                Margin="0 0 4 0"
+                AutomationProperties.Name="{DynamicResource hotkeyResetTooltip}"
+                Click="OnResetClick"
+                Style="{StaticResource IconButtonStyle}"
+                Tag="&#xe7a7;"
+                ToolTip="{DynamicResource hotkeyResetTooltip}" />
+            <Button
+                x:Name="RecordButton"
+                MinWidth="130"
+                MinHeight="38"
+                Click="OnRecordClick"
+                Cursor="Hand"
+                LostKeyboardFocus="OnRecordLostFocus"
+                PreviewKeyDown="OnRecordKeyDown"
+                PreviewKeyUp="OnRecordKeyUp">
+                <Button.Template>
+                    <ControlTemplate TargetType="Button">
+                        <Border
+                            x:Name="Box"
+                            Padding="6 4 6 4"
+                            Background="{DynamicResource ButtonBackgroundColor}"
+                            BorderBrush="{DynamicResource ButtonInsideBorder}"
+                            BorderThickness="1"
+                            CornerRadius="6">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Box" Property="Background" Value="{DynamicResource ButtonMouseOver}" />
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="Box" Property="BorderBrush" Value="{DynamicResource AccentBorderBrush}" />
+                            </Trigger>
+                            <DataTrigger Binding="{Binding IsRecording, RelativeSource={RelativeSource AncestorType=UserControl}}" Value="True">
+                                <Setter TargetName="Box" Property="Background" Value="{DynamicResource AccentSelectionBrush}" />
+                                <Setter TargetName="Box" Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
+                            </DataTrigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Button.Template>
+                <StackPanel Orientation="Horizontal">
+                    <ItemsControl x:Name="KeyList" Focusable="False">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <StackPanel Orientation="Horizontal" />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border
+                                    Margin="2 0 2 0"
+                                    Padding="10 4 10 5"
+                                    Background="{DynamicResource AccentBrush}"
+                                    CornerRadius="5">
+                                    <TextBlock
+                                        FontSize="13"
+                                        FontWeight="SemiBold"
+                                        Foreground="{DynamicResource OnAccentBrush}"
+                                        Text="{Binding}" />
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <TextBlock
+                        x:Name="Hint"
+                        Margin="6 0 6 0"
+                        VerticalAlignment="Center"
+                        FontSize="13"
+                        Foreground="{DynamicResource Color04B}" />
+                </StackPanel>
+            </Button>
+            <Button
+                x:Name="ClearButton"
+                AutomationProperties.Name="{DynamicResource hotkeyClearTooltip}"
+                Click="OnClearClick"
+                Style="{StaticResource IconButtonStyle}"
+                Tag="&#xe711;"
+                ToolTip="{DynamicResource hotkeyClearTooltip}" />
+        </StackPanel>
+        <StackPanel
+            x:Name="MessagePanel"
+            MaxWidth="320"
+            Margin="0 8 0 0"
+            HorizontalAlignment="{Binding HorizontalContentAlignment, RelativeSource={RelativeSource AncestorType=UserControl}}"
+            Visibility="Collapsed">
+            <TextBlock
+                x:Name="Message"
+                FontSize="12"
+                Foreground="{DynamicResource AccentTextBrush}"
+                TextWrapping="Wrap" />
+            <StackPanel
+                x:Name="OverwritePanel"
+                Margin="0 8 0 0"
+                HorizontalAlignment="Right"
+                Orientation="Horizontal">
+                <Button Click="OnCancelOverwriteClick" Content="{DynamicResource commonCancel}" />
+                <Button
+                    Margin="8 0 0 0"
+                    Click="OnOverwriteClick"
+                    Content="{DynamicResource commonOverwrite}"
+                    Style="{DynamicResource AccentButtonStyle}" />
+            </StackPanel>
+        </StackPanel>
+    </StackPanel>
+</UserControl>

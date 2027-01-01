@@ -1,0 +1,13 @@
+{
+  "ID": "D409510CD0D2481F853690A07E6DC426",
+  "ActionKeyword": ">",
+  "HomeDisabled": true,
+  "Name": "Shell",
+  "Description": "Provide executing commands from TrapShack Shell",
+  "Author": "qianlifeng",
+  "Version": "1.0.0",
+  "Language": "csharp",
+  "Website": "",
+  "ExecuteFileName": "TrapShack.Shell.Plugin.Shell.dll",
+  "IcoPath": "Images\\shell.png"
+}

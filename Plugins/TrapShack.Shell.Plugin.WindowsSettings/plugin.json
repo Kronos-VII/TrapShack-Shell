@@ -1,0 +1,13 @@
+{
+  "ID": "5043CETYU6A748679OPA02D27D99677A",
+  "ActionKeyword": "s",
+  "Description": "Search settings inside Control Panel and Settings App",
+  "HomeDisabled": true,
+  "Name": "Windows Settings",
+  "Author": "TobiasSekan",
+  "Version": "1.0.0",
+  "Language": "csharp",
+  "Website": "",
+  "ExecuteFileName": "TrapShack.Shell.Plugin.WindowsSettings.dll",
+  "IcoPath": "Images\\WindowsSettings.light.png"
+}

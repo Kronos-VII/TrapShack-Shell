@@ -1,0 +1,20 @@
+{
+  "ID": "572be03c74c642baae319fc283e561a8",
+  "ActionKeywords": [
+    "f",
+    "doc:",
+    "*",
+    "*",
+    "*"
+  ],
+  "HideActionKeywordPanel": true,
+  "HomeDisabled": true,
+  "Name": "Explorer",
+  "Description": "Find and manage files and folders via Windows Search or Everything",
+  "Author": "Jeremy Wu",
+  "Version": "1.0.0",
+  "Language": "csharp",
+  "Website": "",
+  "ExecuteFileName": "TrapShack.Shell.Plugin.Explorer.dll",
+  "IcoPath": "Images\\explorer.png"
+}
