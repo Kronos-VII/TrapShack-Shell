@@ -1,0 +1,476 @@
+﻿<ui:Page
+    x:Class="TrapShack.Shell.SettingPages.Views.SettingsPaneHotkey"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:cc="clr-namespace:TrapShack.Shell.Resources.Controls"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:trapshackshell="clr-namespace:TrapShack.Shell"
+    xmlns:ikw="http://schemas.inkore.net/lib/ui/wpf"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:ui="http://schemas.inkore.net/lib/ui/wpf/modern"
+    xmlns:userSettings="clr-namespace:TrapShack.Shell.Infrastructure.UserSettings;assembly=TrapShack.Shell.Infrastructure"
+    xmlns:viewModels="clr-namespace:TrapShack.Shell.SettingPages.ViewModels"
+    Title="Hotkey"
+    d:DataContext="{d:DesignInstance viewModels:SettingsPaneHotkeyViewModel}"
+    d:DesignHeight="450"
+    d:DesignWidth="800"
+    mc:Ignorable="d">
+    <ui:ScrollViewerEx
+        Padding="0 0 6 0"
+        FontSize="14"
+        VirtualizingStackPanel.IsVirtualizing="True"
+        VirtualizingStackPanel.ScrollUnit="Pixel">
+        <StackPanel Margin="5 18 18 16">
+            <DockPanel Margin="0 5 0 6">
+                <Button
+                    VerticalAlignment="Center"
+                    Command="{Binding ResetHotkeysCommand}"
+                    Content="{DynamicResource hotkeyResetAll}"
+                    DockPanel.Dock="Right" />
+                <TextBlock
+                    FontSize="30"
+                    Style="{StaticResource PageTitle}"
+                    Text="{DynamicResource hotkeys}"
+                    TextAlignment="left" />
+            </DockPanel>
+            <TextBlock
+                Foreground="{DynamicResource Color04B}"
+                Text="{DynamicResource hotkeyPageTip}"
+                TextWrapping="Wrap" />
+
+            <ui:SettingsCard
+                Margin="0 8 0 0"
+                Description="{DynamicResource trapshackshellHotkeyToolTip}"
+                Header="{DynamicResource trapshackshellHotkey}">
+                <ui:SettingsCard.HeaderIcon>
+                    <ui:FontIcon Foreground="{DynamicResource AccentTextBrush}" Glyph="&#xeda7;" />
+                </ui:SettingsCard.HeaderIcon>
+
+                <trapshackshell:HotkeyControl HorizontalContentAlignment="Right" DefaultHotkey="Alt+Space" Hotkey="{Binding Settings.Hotkey}" AllowWinKey="True" IsGlobal="True" />
+            </ui:SettingsCard>
+
+            <ui:SettingsCard
+                Margin="0 14 0 0"
+                Header="{DynamicResource SettingWindowHotkey}">
+                <ui:SettingsCard.HeaderIcon>
+                    <ui:FontIcon Foreground="{DynamicResource AccentTextBrush}" Glyph="&#xe713;" />
+                </ui:SettingsCard.HeaderIcon>
+
+                <trapshackshell:HotkeyControl HorizontalContentAlignment="Right" DefaultHotkey="Ctrl+I" Hotkey="{Binding Settings.SettingWindowHotkey}" />
+            </ui:SettingsCard>
+
+            <ui:SettingsCard
+                Margin="0 4 0 0"
+                Header="{DynamicResource previewHotkey}">
+                <ui:SettingsCard.HeaderIcon>
+                    <ui:FontIcon Foreground="{DynamicResource AccentTextBrush}" Glyph="&#xe8a1;" />
+                </ui:SettingsCard.HeaderIcon>
+
+                <trapshackshell:HotkeyControl HorizontalContentAlignment="Right" DefaultHotkey="F1" Hotkey="{Binding Settings.PreviewHotkey}" />
+            </ui:SettingsCard>
+
+            <ui:SettingsCard
+                Margin="0 4 0 0"
+                Header="{DynamicResource OpenContextMenuHotkey}">
+                <ui:SettingsCard.HeaderIcon>
+                    <ui:FontIcon Foreground="{DynamicResource AccentTextBrush}" Glyph="&#xede3;" />
+                </ui:SettingsCard.HeaderIcon>
+
+                <trapshackshell:HotkeyControl HorizontalContentAlignment="Right" DefaultHotkey="Ctrl+O" Hotkey="{Binding Settings.OpenContextMenuHotkey}" />
+            </ui:SettingsCard>
+
+            <ui:SettingsCard
+                Margin="0 4 0 0"
+                Header="{DynamicResource ToggleHistoryHotkey}">
+                <ui:SettingsCard.HeaderIcon>
+                    <ui:FontIcon Foreground="{DynamicResource AccentTextBrush}" Glyph="&#xf738;" />
+                </ui:SettingsCard.HeaderIcon>
+
+                <trapshackshell:HotkeyControl HorizontalContentAlignment="Right" DefaultHotkey="Ctrl+H" Hotkey="{Binding Settings.OpenHistoryHotkey}" />
+            </ui:SettingsCard>
+
+            <ui:SettingsCard
+                Margin="0 14 0 0"
+                Header="{DynamicResource SelectPrevItemHotkey}">
+                <ui:SettingsCard.HeaderIcon>
+                    <ui:FontIcon Foreground="{DynamicResource AccentTextBrush}" Glyph="&#xe74a;" />
+                </ui:SettingsCard.HeaderIcon>
+
+                <StackPanel>
+                    <trapshackshell:HotkeyControl HorizontalContentAlignment="Right" DefaultHotkey="Shift+Tab" Hotkey="{Binding Settings.SelectPrevItemHotkey}" />
+                    <trapshackshell:HotkeyControl HorizontalContentAlignment="Right" DefaultHotkey="" Hotkey="{Binding Settings.SelectPrevItemHotkey2}" Margin="0 6 0 0" />
+                </StackPanel>
+            </ui:SettingsCard>
+
+            <ui:SettingsCard
+                Margin="0 4 0 0"
+                Header="{DynamicResource SelectNextItemHotkey}">
+                <ui:SettingsCard.HeaderIcon>
+                    <ui:FontIcon Foreground="{DynamicResource AccentTextBrush}" Glyph="&#xe74b;" />
+                </ui:SettingsCard.HeaderIcon>
+
+                <StackPanel>
+                    <trapshackshell:HotkeyControl HorizontalContentAlignment="Right" DefaultHotkey="Tab" Hotkey="{Binding Settings.SelectNextItemHotkey}" />
+                    <trapshackshell:HotkeyControl HorizontalContentAlignment="Right" DefaultHotkey="" Hotkey="{Binding Settings.SelectNextItemHotkey2}" Margin="0 6 0 0" />
+                </StackPanel>
+            </ui:SettingsCard>
+
+            <ui:SettingsCard
+                Margin="0 4 0 0"
+                Header="{DynamicResource SelectPrevPageHotkey}">
+                <ui:SettingsCard.HeaderIcon>
+                    <ui:FontIcon Foreground="{DynamicResource AccentTextBrush}" Glyph="&#xf0ad;" />
+                </ui:SettingsCard.HeaderIcon>
+
+                <trapshackshell:HotkeyControl HorizontalContentAlignment="Right" DefaultHotkey="PageUp" Hotkey="{Binding Settings.SelectPrevPageHotkey}" />
+            </ui:SettingsCard>
+
+            <ui:SettingsCard
+                Margin="0 4 0 0"
+                Header="{DynamicResource SelectNextPageHotkey}">
+                <ui:SettingsCard.HeaderIcon>
+                    <ui:FontIcon Foreground="{DynamicResource AccentTextBrush}" Glyph="&#xf0ae;" />
+                </ui:SettingsCard.HeaderIcon>
+
+                <trapshackshell:HotkeyControl HorizontalContentAlignment="Right" DefaultHotkey="PageDown" Hotkey="{Binding Settings.SelectNextPageHotkey}" />
+            </ui:SettingsCard>
+
+            <ui:SettingsCard
+                Margin="0 4 0 0"
+                Header="{DynamicResource CycleHistoryUpHotkey}">
+                <ui:SettingsCard.HeaderIcon>
+                    <ui:FontIcon Foreground="{DynamicResource AccentTextBrush}" Glyph="&#xe70e;" />
+                </ui:SettingsCard.HeaderIcon>
+
+                <trapshackshell:HotkeyControl HorizontalContentAlignment="Right" DefaultHotkey="Alt+Up" Hotkey="{Binding Settings.CycleHistoryUpHotkey}" />
+            </ui:SettingsCard>
+
+            <ui:SettingsCard
+                Margin="0 4 0 0"
+                Header="{DynamicResource CycleHistoryDownHotkey}">
+                <ui:SettingsCard.HeaderIcon>
+                    <ui:FontIcon Foreground="{DynamicResource AccentTextBrush}" Glyph="&#xe70d;" />
+                </ui:SettingsCard.HeaderIcon>
+
+                <trapshackshell:HotkeyControl HorizontalContentAlignment="Right" DefaultHotkey="Alt+Down" Hotkey="{Binding Settings.CycleHistoryDownHotkey}" />
+            </ui:SettingsCard>
+
+            <ui:SettingsCard
+                Margin="0 4 0 0"
+                Description="{DynamicResource autoCompleteHotkeyToolTip}"
+                Header="{DynamicResource autoCompleteHotkey}">
+                <ui:SettingsCard.HeaderIcon>
+                    <ui:FontIcon Foreground="{DynamicResource AccentTextBrush}" Glyph="&#xe893;" />
+                </ui:SettingsCard.HeaderIcon>
+
+                <StackPanel>
+                    <trapshackshell:HotkeyControl HorizontalContentAlignment="Right" DefaultHotkey="Ctrl+Tab" Hotkey="{Binding Settings.AutoCompleteHotkey}" />
+                    <trapshackshell:HotkeyControl HorizontalContentAlignment="Right" DefaultHotkey="" Hotkey="{Binding Settings.AutoCompleteHotkey2}" Margin="0 6 0 0" />
+                </StackPanel>
+            </ui:SettingsCard>
+
+            <ui:SettingsCard
+                Margin="0 14 0 0"
+                Description="{DynamicResource openResultModifiersToolTip}"
+                Header="{DynamicResource openResultModifiers}">
+                <ui:SettingsCard.HeaderIcon>
+                    <ui:FontIcon Foreground="{DynamicResource AccentTextBrush}" Glyph="&#xe8a7;" />
+                </ui:SettingsCard.HeaderIcon>
+
+                <ComboBox
+                    Width="120"
+                    FontSize="14"
+                    ItemsSource="{Binding OpenResultModifiersList}"
+                    SelectedValue="{Binding Settings.OpenResultModifiers}" />
+            </ui:SettingsCard>
+
+            <ui:SettingsCard
+                Margin="0 4 0 0"
+                Description="{DynamicResource showOpenResultHotkeyToolTip}"
+                Header="{DynamicResource showOpenResultHotkey}">
+                <ui:SettingsCard.HeaderIcon>
+                    <ui:FontIcon Foreground="{DynamicResource AccentTextBrush}" Glyph="&#xe7b3;" />
+                </ui:SettingsCard.HeaderIcon>
+
+                <ui:ToggleSwitch
+                    IsOn="{Binding Settings.ShowOpenResultHotkey}"
+                    OffContent="{DynamicResource disable}"
+                    OnContent="{DynamicResource enable}" />
+            </ui:SettingsCard>
+
+            <ui:SettingsCard
+                Margin="0 14 0 0"
+                Description="{DynamicResource dialogJumpHotkeyToolTip}"
+                Header="{DynamicResource dialogJumpHotkey}">
+                <ui:SettingsCard.HeaderIcon>
+                    <ui:FontIcon Foreground="{DynamicResource AccentTextBrush}" Glyph="&#xE8AB;" />
+                </ui:SettingsCard.HeaderIcon>
+
+                <trapshackshell:HotkeyControl HorizontalContentAlignment="Right" DefaultHotkey="Alt+G" Hotkey="{Binding Settings.DialogJumpHotkey}" IsGlobal="True" />
+            </ui:SettingsCard>
+
+            <ui:SettingsExpander
+                Margin="0 14 0 0"
+                Description="{DynamicResource hotkeyPresetsToolTip}"
+                Header="{DynamicResource hotkeyPresets}">
+                <ui:SettingsExpander.HeaderIcon>
+                    <ui:FontIcon Foreground="{DynamicResource AccentTextBrush}" Glyph="&#xe72e;" />
+                </ui:SettingsExpander.HeaderIcon>
+
+                <ui:SettingsExpander.Items>
+                    <ui:SettingsCard Header="{DynamicResource OpenContainFolderHotkey}">
+                        <ui:SettingsCard.HeaderIcon>
+                            <ui:FontIcon Foreground="{DynamicResource AccentTextBrush}" Glyph="&#xe8b7;" />
+                        </ui:SettingsCard.HeaderIcon>
+
+                        <cc:HotkeyDisplay Keys="Ctrl+Enter" />
+                    </ui:SettingsCard>
+                    <ui:SettingsCard Header="{DynamicResource RunAsAdminHotkey}">
+                        <ui:SettingsCard.HeaderIcon>
+                            <ui:FontIcon Foreground="{DynamicResource AccentTextBrush}" Glyph="&#xe7ef;" />
+                        </ui:SettingsCard.HeaderIcon>
+
+                        <cc:HotkeyDisplay Keys="Ctrl+Shift+Enter" />
+                    </ui:SettingsCard>
+                    <ui:SettingsCard Header="{DynamicResource CopyFilePathHotkey}">
+                        <ui:SettingsCard.HeaderIcon>
+                            <ui:FontIcon Foreground="{DynamicResource AccentTextBrush}" Glyph="&#xe8c8;" />
+                        </ui:SettingsCard.HeaderIcon>
+
+                        <cc:HotkeyDisplay Keys="Ctrl+Shift+C" />
+                    </ui:SettingsCard>
+                    <ui:SettingsCard Header="{DynamicResource OpenContextMenuHotkey}">
+                        <ui:SettingsCard.HeaderIcon>
+                            <ui:FontIcon Foreground="{DynamicResource AccentTextBrush}" Glyph="&#xede3;" />
+                        </ui:SettingsCard.HeaderIcon>
+
+                        <cc:HotkeyDisplay Keys="Shift+Enter" />
+                    </ui:SettingsCard>
+                    <ui:SettingsCard Header="{DynamicResource OpenNativeContextMenuHotkey}">
+                        <ui:SettingsCard.HeaderIcon>
+                            <ui:FontIcon Foreground="{DynamicResource AccentTextBrush}" Glyph="&#xede3;" />
+                        </ui:SettingsCard.HeaderIcon>
+
+                        <cc:HotkeyDisplay Keys="Alt+Enter" />
+                    </ui:SettingsCard>
+                    <ui:SettingsCard Header="{DynamicResource ToggleGameModeHotkey}">
+                        <ui:SettingsCard.HeaderIcon>
+                            <ui:FontIcon Foreground="{DynamicResource AccentTextBrush}" Glyph="&#xe7fc;" />
+                        </ui:SettingsCard.HeaderIcon>
+
+                        <cc:HotkeyDisplay Keys="Ctrl+F12" />
+                    </ui:SettingsCard>
+                    <ui:SettingsCard Header="{DynamicResource RequeryHotkey}">
+                        <ui:SettingsCard.HeaderIcon>
+                            <ui:FontIcon Foreground="{DynamicResource AccentTextBrush}" Glyph="&#xe72c;" />
+                        </ui:SettingsCard.HeaderIcon>
+
+                        <cc:HotkeyDisplay Keys="Ctrl+R" />
+                    </ui:SettingsCard>
+                    <ui:SettingsCard Description="{DynamicResource ReloadPluginHotkeyToolTip}" Header="{DynamicResource ReloadPluginHotkey}">
+                        <ui:SettingsCard.HeaderIcon>
+                            <ui:FontIcon Foreground="{DynamicResource AccentTextBrush}" Glyph="&#xe72c;" />
+                        </ui:SettingsCard.HeaderIcon>
+
+                        <cc:HotkeyDisplay Keys="F5" />
+                    </ui:SettingsCard>
+                    <ui:SettingsCard Header="{DynamicResource QuickWidthHotkey}">
+                        <ui:SettingsCard.HeaderIcon>
+                            <ui:FontIcon Foreground="{DynamicResource AccentTextBrush}" Glyph="&#xe7ea;" />
+                        </ui:SettingsCard.HeaderIcon>
+
+                        <StackPanel Orientation="Horizontal">
+                            <cc:HotkeyDisplay Keys="Ctrl+[" />
+                            <cc:HotkeyDisplay Margin="4 0 0 0" Keys="Ctrl+]" />
+                        </StackPanel>
+                    </ui:SettingsCard>
+                    <ui:SettingsCard Header="{DynamicResource QuickHeightHotkey}">
+                        <ui:SettingsCard.HeaderIcon>
+                            <ui:FontIcon Foreground="{DynamicResource AccentTextBrush}" Glyph="&#xe7eb;" />
+                        </ui:SettingsCard.HeaderIcon>
+
+                        <StackPanel Orientation="Horizontal">
+                            <cc:HotkeyDisplay Keys="Ctrl+Plus" />
+                            <cc:HotkeyDisplay Margin="4 0 0 0" Keys="Ctrl+Minus" />
+                        </StackPanel>
+                    </ui:SettingsCard>
+                </ui:SettingsExpander.Items>
+            </ui:SettingsExpander>
+
+            <ui:SettingsExpander Margin="0 14 0 0" Header="{DynamicResource customQueryHotkey}">
+                <ui:SettingsExpander.HeaderIcon>
+                    <ui:FontIcon Foreground="{DynamicResource AccentTextBrush}" Glyph="&#xf26c;" />
+                </ui:SettingsExpander.HeaderIcon>
+
+                <ui:SettingsExpander.ItemsHeader>
+                    <StackPanel Background="{DynamicResource SettingsCardBackground}">
+                        <Separator
+                            Width="Auto"
+                            Margin="0"
+                            BorderThickness="1"
+                            Style="{StaticResource SettingSeparatorStyle}" />
+                        <StackPanel Margin="18 18 18 0">
+                            <ListView
+                                MinHeight="160"
+                                Margin="0"
+                                Background="{DynamicResource Color02B}"
+                                BorderBrush="{DynamicResource Color03B}"
+                                BorderThickness="1"
+                                ItemsSource="{Binding Settings.CustomPluginHotkeys}"
+                                SelectedItem="{Binding SelectedCustomPluginHotkey}"
+                                Style="{StaticResource {x:Static GridView.GridViewStyleKey}}">
+                                <ListView.View>
+                                    <GridView>
+                                        <GridViewColumn Width="180" Header="{DynamicResource hotkey}">
+                                            <GridViewColumn.CellTemplate>
+                                                <DataTemplate DataType="userSettings:CustomPluginHotkey">
+                                                    <TextBlock Text="{Binding Hotkey}" />
+                                                </DataTemplate>
+                                            </GridViewColumn.CellTemplate>
+                                        </GridViewColumn>
+                                        <GridViewColumn Width="430" Header="{DynamicResource customQuery}">
+                                            <GridViewColumn.CellTemplate>
+                                                <DataTemplate DataType="userSettings:CustomPluginHotkey">
+                                                    <TextBlock Text="{Binding ActionKeyword}" />
+                                                </DataTemplate>
+                                            </GridViewColumn.CellTemplate>
+                                        </GridViewColumn>
+                                    </GridView>
+                                </ListView.View>
+                            </ListView>
+                            <StackPanel HorizontalAlignment="Right" Orientation="Horizontal">
+                                <Button
+                                    MinWidth="100"
+                                    Margin="10"
+                                    Command="{Binding CustomHotkeyDeleteCommand}"
+                                    Content="{DynamicResource delete}" />
+                                <Button
+                                    MinWidth="100"
+                                    Margin="10"
+                                    Command="{Binding CustomHotkeyEditCommand}"
+                                    Content="{DynamicResource edit}" />
+                                <Button
+                                    MinWidth="100"
+                                    Margin="10 10 0 10"
+                                    Command="{Binding CustomHotkeyAddCommand}"
+                                    Content="{DynamicResource add}" />
+                            </StackPanel>
+                        </StackPanel>
+                    </StackPanel>
+                </ui:SettingsExpander.ItemsHeader>
+            </ui:SettingsExpander>
+
+            <ui:SettingsExpander Margin="0 4 0 0" Header="{DynamicResource customQueryShortcut}">
+                <ui:SettingsExpander.HeaderIcon>
+                    <ui:FontIcon Foreground="{DynamicResource AccentTextBrush}" Glyph="&#xf26b;" />
+                </ui:SettingsExpander.HeaderIcon>
+
+                <ui:SettingsExpander.ItemsHeader>
+                    <StackPanel Background="{DynamicResource SettingsCardBackground}">
+                        <Separator
+                            Width="Auto"
+                            Margin="0"
+                            BorderThickness="1"
+                            Style="{StaticResource SettingSeparatorStyle}" />
+                        <StackPanel Margin="18 12 18 0">
+                            <ListView
+                                MinHeight="160"
+                                Margin="0 6 0 0"
+                                Background="{DynamicResource Color02B}"
+                                BorderBrush="{DynamicResource Color03B}"
+                                BorderThickness="1"
+                                ItemsSource="{Binding Settings.CustomShortcuts}"
+                                SelectedItem="{Binding SelectedCustomShortcut}"
+                                Style="{StaticResource {x:Static GridView.GridViewStyleKey}}">
+                                <ListView.View>
+                                    <GridView>
+                                        <GridViewColumn Width="180" Header="{DynamicResource customShortcut}">
+                                            <GridViewColumn.CellTemplate>
+                                                <DataTemplate DataType="{x:Type userSettings:CustomShortcutModel}">
+                                                    <TextBlock Text="{Binding Key}" />
+                                                </DataTemplate>
+                                            </GridViewColumn.CellTemplate>
+                                        </GridViewColumn>
+                                        <GridViewColumn Width="430" Header="{DynamicResource customShortcutExpansion}">
+                                            <GridViewColumn.CellTemplate>
+                                                <DataTemplate DataType="{x:Type userSettings:CustomShortcutModel}">
+                                                    <TextBlock Text="{Binding Value}" />
+                                                </DataTemplate>
+                                            </GridViewColumn.CellTemplate>
+                                        </GridViewColumn>
+                                    </GridView>
+                                </ListView.View>
+                            </ListView>
+                            <StackPanel
+                                Margin="0"
+                                HorizontalAlignment="Right"
+                                VerticalAlignment="Top"
+                                Orientation="Horizontal">
+                                <Button
+                                    MinWidth="100"
+                                    Margin="10"
+                                    Command="{Binding CustomShortcutDeleteCommand}"
+                                    Content="{DynamicResource delete}" />
+                                <Button
+                                    MinWidth="100"
+                                    Margin="10"
+                                    Command="{Binding CustomShortcutEditCommand}"
+                                    Content="{DynamicResource edit}" />
+                                <Button
+                                    MinWidth="100"
+                                    Margin="10 10 0 10"
+                                    Command="{Binding CustomShortcutAddCommand}"
+                                    Content="{DynamicResource add}" />
+                            </StackPanel>
+                        </StackPanel>
+                    </StackPanel>
+                </ui:SettingsExpander.ItemsHeader>
+            </ui:SettingsExpander>
+
+            <ui:SettingsExpander Margin="0 4 0 14" Header="{DynamicResource builtinShortcuts}">
+                <ui:SettingsExpander.HeaderIcon>
+                    <ui:FontIcon Foreground="{DynamicResource AccentTextBrush}" Glyph="&#xf158;" />
+                </ui:SettingsExpander.HeaderIcon>
+
+                <ui:SettingsExpander.ItemsHeader>
+                    <StackPanel Background="{DynamicResource SettingsCardBackground}">
+                        <Separator
+                            Width="Auto"
+                            Margin="0"
+                            BorderThickness="1"
+                            Style="{StaticResource SettingSeparatorStyle}" />
+                        <StackPanel Margin="16 8 16 0">
+                            <ListView
+                                MinHeight="160"
+                                Margin="0 6 0 16"
+                                Background="{DynamicResource Color02B}"
+                                BorderBrush="{DynamicResource Color03B}"
+                                BorderThickness="1"
+                                ItemsSource="{Binding Settings.BuiltinShortcuts}"
+                                Style="{StaticResource {x:Static GridView.GridViewStyleKey}}">
+                                <ListView.View>
+                                    <GridView>
+                                        <GridViewColumn Width="180" Header="{DynamicResource customShortcut}">
+                                            <GridViewColumn.CellTemplate>
+                                                <DataTemplate DataType="{x:Type userSettings:BuiltinShortcutModel}">
+                                                    <TextBlock Text="{Binding Key}" />
+                                                </DataTemplate>
+                                            </GridViewColumn.CellTemplate>
+                                        </GridViewColumn>
+                                        <GridViewColumn Width="430" Header="{DynamicResource builtinShortcutDescription}">
+                                            <GridViewColumn.CellTemplate>
+                                                <DataTemplate DataType="{x:Type userSettings:BuiltinShortcutModel}">
+                                                    <TextBlock Text="{Binding LocalizedDescription}" />
+                                                </DataTemplate>
+                                            </GridViewColumn.CellTemplate>
+                                        </GridViewColumn>
+                                    </GridView>
+                                </ListView.View>
+                            </ListView>
+                        </StackPanel>
+                    </StackPanel>
+                </ui:SettingsExpander.ItemsHeader>
+            </ui:SettingsExpander>
+        </StackPanel>
+    </ui:ScrollViewerEx>
+</ui:Page>

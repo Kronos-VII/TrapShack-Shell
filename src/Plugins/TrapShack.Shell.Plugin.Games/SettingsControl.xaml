@@ -1,0 +1,16 @@
+<UserControl
+    x:Class="TrapShack.Shell.Plugin.Games.SettingsControl"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <StackPanel Margin="{StaticResource SettingPanelMargin}">
+        <CheckBox
+            Margin="{StaticResource SettingPanelItemTopBottomMargin}"
+            Content="{DynamicResource trapshackshell_plugin_games_show_steam}"
+            IsChecked="{Binding ShowSteam}" />
+        <CheckBox
+            Margin="{StaticResource SettingPanelItemTopBottomMargin}"
+            Content="{DynamicResource trapshackshell_plugin_games_show_epic}"
+            IsChecked="{Binding ShowEpic}" />
+    </StackPanel>
+</UserControl>

@@ -308,13 +308,11 @@ Output-Performance.txt
 /.copilot
 
 # Needed to build, but matched by the rules above
-!Plugins/TrapShack.Shell.Plugin.Explorer/EverythingSDK/x64/
-!Plugins/TrapShack.Shell.Plugin.Explorer/EverythingSDK/x64/*.dll
+!src/Plugins/TrapShack.Shell.Plugin.Explorer/EverythingSDK/x64/
+!src/Plugins/TrapShack.Shell.Plugin.Explorer/EverythingSDK/x64/*.dll
 
 # Made by the build
 /Output/
-FodyWeavers.xsd
-packages.lock.json
 
 # Settings of a portable copy
 UserData/

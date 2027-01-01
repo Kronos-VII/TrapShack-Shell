@@ -15,11 +15,11 @@ $output = Join-Path $root 'Output'
 $release = Join-Path $output 'Release'
 $staging = Join-Path $output 'Staging'
 $packages = Join-Path $output 'Packages'
-$versionFile = Join-Path $root 'SolutionAssemblyInfo.cs'
+$versionFile = Join-Path $root 'src\SolutionAssemblyInfo.cs'
 $branch = 'main'
 
 Set-Location -LiteralPath $root
-$repository = [regex]::Match((Get-Content 'TrapShack.Shell.Infrastructure\Constant.cs' -Raw), 'GitHubRepository = "([^"]+)"').Groups[1].Value
+$repository = [regex]::Match((Get-Content 'src\TrapShack.Shell.Infrastructure\Constant.cs' -Raw), 'GitHubRepository = "([^"]+)"').Groups[1].Value
 
 #region Helpers
 
@@ -93,7 +93,7 @@ function New-Installer($version, $previousTag) {
 
     # Includes .NET, so that people don't have to install it. A backslash before the closing quote would break paths with spaces.
     Invoke-Program {
-        dotnet publish TrapShack.Shell\TrapShack.Shell.csproj -c Release -r win-x64 --self-contained `
+        dotnet publish src\TrapShack.Shell\TrapShack.Shell.csproj -c Release -r win-x64 --self-contained `
             "-p:OutputPath=$staging/" "-p:PublishDir=$staging/" --nologo -v q -clp:ErrorsOnly
     } 'Preparing the files failed, see the errors above.'
 
@@ -105,7 +105,7 @@ function New-Installer($version, $previousTag) {
 
     Write-Step 'Making the installer'
     # The packaging tool has to match the version of the update library
-    $vpkVersion = [regex]::Match((Get-Content 'TrapShack.Shell.Core\TrapShack.Shell.Core.csproj' -Raw), 'Include="Velopack" Version="([^"]+)"').Groups[1].Value
+    $vpkVersion = [regex]::Match((Get-Content 'src\TrapShack.Shell.Core\TrapShack.Shell.Core.csproj' -Raw), 'Include="Velopack" Version="([^"]+)"').Groups[1].Value
     $tools = Join-Path $output "Tools\vpk-$vpkVersion"
     if (-not (Test-Path "$tools\vpk.exe")) {
         Invoke-Program { dotnet tool install vpk --version $vpkVersion --tool-path $tools } "Couldn't install the packaging tool."
@@ -122,7 +122,7 @@ function New-Installer($version, $previousTag) {
         Invoke-Program {
             & "$tools\vpk.exe" pack --packId TrapShackShell --packVersion $version --packTitle 'TrapShack Shell' `
                 --packAuthors TrapShack --runtime win-x64 --packDir $staging --mainExe TrapShack.Shell.exe `
-                --icon TrapShack.Shell\Resources\app.ico --outputDir $packages
+                --icon src\TrapShack.Shell\Resources\app.ico --outputDir $packages
         } 'Making the installer failed, see above.'
     } finally { $env:DOTNET_ROLL_FORWARD = $rollForward }
 

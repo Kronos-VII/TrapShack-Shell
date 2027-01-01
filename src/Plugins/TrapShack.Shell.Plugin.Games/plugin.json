@@ -1,0 +1,15 @@
+{
+  "ID": "B8E6A1F24C0D4E7C9A53D17F60C2E894",
+  "ActionKeywords": [
+    "*",
+    "games"
+  ],
+  "Name": "Games",
+  "Description": "Find and start your Steam and Epic games",
+  "Author": "TrapShack",
+  "Version": "1.0.0",
+  "Language": "csharp",
+  "Website": "",
+  "ExecuteFileName": "TrapShack.Shell.Plugin.Games.dll",
+  "IcoPath": "Images\\games.png"
+}

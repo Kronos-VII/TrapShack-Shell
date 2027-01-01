@@ -1,0 +1,13 @@
+<Project>
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <AccelerateBuildsInVisualStudio>true</AccelerateBuildsInVisualStudio>
+    <!-- Workaround https://github.com/dotnet/runtime/issues/109682 -->
+    <CETCompat>false</CETCompat>
+
+    <!-- Everything the build makes goes in Output, so that the source folders only have source -->
+    <ProjectFolderName>$([System.IO.Path]::GetFileName($(MSBuildProjectDirectory)))</ProjectFolderName>
+    <BaseIntermediateOutputPath>$(MSBuildThisFileDirectory)..\Output\Build\$(ProjectFolderName)\obj\</BaseIntermediateOutputPath>
+    <BaseOutputPath>$(MSBuildThisFileDirectory)..\Output\Build\$(ProjectFolderName)\bin\</BaseOutputPath>
+  </PropertyGroup>
+</Project>
